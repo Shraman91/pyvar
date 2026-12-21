@@ -1,0 +1,334 @@
+@layer base, tokens, components, utilities;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer tokens {
+  :root {
+    --canvas-dark: #070708;
+    --surface-dark: #0f0f11;
+    --surface-elevated-dark: #16161a;
+    --surface-hover-dark: #1d1d22;
+    --ink-dark: #fafafa;
+    --ink-muted-dark: #a6a6b0;
+    --ink-subtle-dark: #74747e;
+    --hairline-dark: rgba(255, 255, 255, 0.10);
+    --hairline-strong-dark: rgba(255, 255, 255, 0.28);
+
+    --canvas-light: #f6f6f5;
+    --surface-light: #ffffff;
+    --surface-elevated-light: #f0f0ee;
+    --surface-hover-light: #e7e7e4;
+    --ink-light: #09090b;
+    --ink-muted-light: #4a4a52;
+    --ink-subtle-light: #6e6e77;
+    --hairline-light: rgba(9, 9, 11, 0.11);
+    --hairline-strong-light: rgba(9, 9, 11, 0.28);
+
+    color-scheme: dark;
+    --canvas: var(--canvas-dark);
+    --surface: var(--surface-dark);
+    --surface-elevated: var(--surface-elevated-dark);
+    --surface-hover: var(--surface-hover-dark);
+    --ink: var(--ink-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --ink-subtle: var(--ink-subtle-dark);
+    --hairline: var(--hairline-dark);
+    --hairline-strong: var(--hairline-strong-dark);
+    --accent-solid: #fafafa;
+    --accent-ink: #09090b;
+    --scrollbar-track: #0e0e10;
+    --scrollbar-thumb: #4a4a52;
+    accent-color: var(--ink);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  :root.light {
+    color-scheme: light;
+    --canvas: var(--canvas-light);
+    --surface: var(--surface-light);
+    --surface-elevated: var(--surface-elevated-light);
+    --surface-hover: var(--surface-hover-light);
+    --ink: var(--ink-light);
+    --ink-muted: var(--ink-muted-light);
+    --ink-subtle: var(--ink-subtle-light);
+    --hairline: var(--hairline-light);
+    --hairline-strong: var(--hairline-strong-light);
+    --accent-solid: #09090b;
+    --accent-ink: #fafafa;
+    --scrollbar-track: #ecece9;
+    --scrollbar-thumb: #787880;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-block-size: 100dvb;
+    line-height: 1.5;
+    background-color: var(--canvas);
+    color: var(--ink);
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--canvas);
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .tile {
+    background-color: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 0.75rem;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+  }
+
+  @supports not (content-visibility: auto) {
+    .tile {
+      contain: layout style paint;
+    }
+  }
+
+  .tile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+    padding-inline: 1rem;
+    border-block-end: 1px solid var(--hairline);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 2.375rem;
+    padding-inline: 1rem;
+    padding-block: 0.45rem;
+    border-radius: 0.5rem;
+    background-color: var(--accent-solid);
+    color: var(--accent-ink);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+    border: 1px solid var(--accent-solid);
+    transition: opacity 150ms ease, transform 120ms ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    opacity: 0.88;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-block-size: 2.25rem;
+    padding-inline: 0.75rem;
+    padding-block: 0.35rem;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border: 1px solid var(--hairline);
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    border-color: var(--hairline-strong);
+  }
+
+  .btn-ghost[aria-pressed="true"] {
+    background-color: var(--accent-solid);
+    color: var(--accent-ink);
+    border-color: var(--accent-solid);
+  }
+
+  .btn-ghost:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .var-progress {
+    appearance: none;
+    inline-size: 100%;
+    block-size: 0.375rem;
+    border: 0 solid;
+    border-radius: 9999px;
+    background: var(--surface-elevated);
+    overflow: clip;
+    container-type: inline-size;
+    --progress-bar-indeterminate-size: 32%;
+    --progress-bar-indeterminate-duration: 1.4s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .var-progress {
+      --progress-bar-indeterminate-duration: 8s;
+    }
+  }
+
+  .var-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .var-progress::-webkit-progress-value {
+    background: var(--ink);
+    border-radius: 9999px;
+    transition: inline-size 220ms ease;
+  }
+
+  .var-progress::-moz-progress-bar {
+    background: var(--ink);
+    border-radius: 9999px;
+  }
+
+  .var-progress:indeterminate::-webkit-progress-value {
+    animation: var-bar-slide var(--progress-bar-indeterminate-duration) infinite linear;
+  }
+
+  .var-progress:indeterminate::-moz-progress-bar {
+    animation: var-bar-slide var(--progress-bar-indeterminate-duration) infinite linear;
+  }
+
+  @keyframes var-bar-slide {
+    from, to {
+      inline-size: var(--progress-bar-indeterminate-size);
+      margin-right: auto;
+    }
+    from {
+      translate: -100%;
+    }
+    to {
+      translate: 100cqi;
+    }
+  }
+
+  /* Range slider monochrome polish */
+  input[type="range"].var-scrubber {
+    appearance: none;
+    inline-size: 100%;
+    block-size: 1.5rem;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type="range"].var-scrubber::-webkit-slider-runnable-track {
+    block-size: 2px;
+    background: var(--hairline-strong);
+    border-radius: 999px;
+  }
+
+  input[type="range"].var-scrubber::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: 0.875rem;
+    block-size: 1.25rem;
+    margin-block-start: -9px;
+    border-radius: 0.25rem;
+    background: var(--ink);
+    border: 1px solid var(--canvas);
+  }
+
+  input[type="range"].var-scrubber::-moz-range-track {
+    block-size: 2px;
+    background: var(--hairline-strong);
+    border-radius: 999px;
+  }
+
+  input[type="range"].var-scrubber::-moz-range-thumb {
+    inline-size: 0.875rem;
+    block-size: 1.25rem;
+    border-radius: 0.25rem;
+    background: var(--ink);
+    border: 1px solid var(--canvas);
+  }
+
+  dialog.var-dialog {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 0.875rem;
+    padding: 0;
+    inline-size: min(92vw, 42rem);
+    max-block-size: 88dvh;
+  }
+
+  dialog.var-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+  }
+
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .tile, .btn-ghost, .btn-primary, dialog.var-dialog {
+    border: 1px solid CanvasText;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}

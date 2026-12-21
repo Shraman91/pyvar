@@ -1,12 +1,27 @@
-"""Event detection and offside geometry subpackage for pyvar."""
+"""Event detection, FIFA Law 11 offside, and goal-line subpackage."""
 
-from .offside import OffsideDetector, OffsideResult, PlayerPitchPosition
+from .goal_line import GoalLineDetector, GoalLineEvent
+from .offside import (
+    AttackerEvaluation,
+    OffsideDetector,
+    OffsideResult,
+    PlayerPitchPosition,
+    compute_dynamic_uncertainty_cm,
+    extract_law11_player_position,
+    infer_attack_direction,
+)
 from .pass_detector import PassDetector, PassEvent
 
 __all__ = [
+    "AttackerEvaluation",
+    "GoalLineDetector",
+    "GoalLineEvent",
     "OffsideDetector",
     "OffsideResult",
-    "PlayerPitchPosition",
     "PassDetector",
     "PassEvent",
+    "PlayerPitchPosition",
+    "compute_dynamic_uncertainty_cm",
+    "extract_law11_player_position",
+    "infer_attack_direction",
 ]

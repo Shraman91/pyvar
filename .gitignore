@@ -22,9 +22,14 @@ dist/
 *.onnx
 *.engine
 
-# Video data and media outputs
+# Video data, web runtime & media outputs
 data/
 output/
+var_workspace/
+web/node_modules/
+web/.next/
+web/out/
+*.tsbuildinfo
 *.mp4
 *.avi
 *.mov
